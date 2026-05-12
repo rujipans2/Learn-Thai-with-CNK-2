@@ -1,0 +1,6 @@
+{
+  "name": "Thai Learning App",
+  "description": "A warm, cute, and cozy app for learning the Thai language.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

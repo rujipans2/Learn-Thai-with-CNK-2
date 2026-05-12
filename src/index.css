@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-thai: "Kanit", sans-serif;
+
+  --color-primary-cream: #FFFBF0;
+  --color-primary-peach: #FFE5D9;
+  --color-primary-yellow: #FFD97D;
+  --color-soft-mint: #E2F0CB;
+  --color-thai-gray: #4A4A4A;
+  --color-device-bg: #EAE7DC;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-device-bg text-thai-gray antialiased;
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+.font-thai {
+  font-family: var(--font-thai);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

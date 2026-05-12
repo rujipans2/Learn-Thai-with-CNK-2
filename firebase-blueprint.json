@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and learning progress.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID" },
+        "email": { "type": "string", "format": "email", "description": "User email address" },
+        "goal": { "type": "string", "enum": ["Travel", "Living in Thailand", "Family/Friends", "Work"], "description": "User's learning goal" },
+        "level": { "type": "string", "enum": ["Absolute Beginner", "Know some words", "Can hold a conversation"], "description": "User's starting level" },
+        "xp": { "type": "number", "description": "Total experience points" },
+        "streak": { "type": "number", "description": "Current daily streak" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update" }
+      },
+      "required": ["uid", "email", "goal", "level", "xp", "streak"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "The root users collection."
+    }
+  }
+}
